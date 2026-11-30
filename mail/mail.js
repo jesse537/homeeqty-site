@@ -63,26 +63,17 @@ function mailStep(name, extra){
   });
 })();
 
-// Which card sent the visitor. ?src=qr is card 1, ?src=qr2 is card 2 (assessed value hook), &sd=back is the
-// address side. Card 2 visitors see a headline that matches their card, and every lender link carries the
-// source in subId1 (mail_a_qr2, mail_a_qr2back...) so starts in impact.com can be told apart by card.
+// Which card sent the visitor: ?src=qr is card 1, ?src=qr2 is card 2 (assessed value hook). Card 2 visitors
+// see the headline from their card. site.js puts the source in subId2 of every lender link.
 (function(){
   var q = new URLSearchParams(location.search);
-  var src = (q.get('src') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8);
-  if (!src) return;
-  var tag = src + (q.get('sd') === 'back' ? 'back' : '');
-  document.querySelectorAll('a[data-cta][href*="subId1="]').forEach(function(a){
-    a.href = a.href.replace(/subId1=([^&]*)/, function(m, v){ return 'subId1=' + v + '_' + tag; });
-  });
-  if (src === 'qr2'){
-    var h = document.getElementById('mail-h1');
-    if (h){
-      h.textContent = 'Assessments here are up. ';
-      var em = document.createElement('em'); em.textContent = 'What could that mean for your equity?';
-      h.appendChild(em);
-    }
-  }
-  mailStep('mail_source', { mail_src: tag });
+  var src = (q.get('src') || '').toLowerCase();
+  if (src !== 'qr2') return;
+  var h = document.getElementById('mail-h1');
+  if (!h) return;
+  h.textContent = 'Assessments here are up. ';
+  var em = document.createElement('em'); em.textContent = 'What could that mean for your equity?';
+  h.appendChild(em);
 })();
 
 // Clicks on a "Check rates on the lender's site" button, and which quick answers get opened.
