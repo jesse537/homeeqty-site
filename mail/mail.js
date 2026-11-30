@@ -71,7 +71,7 @@ function mailStep(name, extra){
   if (src !== 'qr2') return;
   var h = document.getElementById('mail-h1');
   if (!h) return;
-  h.textContent = 'Assessments here are up. ';
+  h.textContent = 'Assessed 71% higher than in 2021. ';
   var em = document.createElement('em'); em.textContent = 'What could that mean for your equity?';
   h.appendChild(em);
 })();
