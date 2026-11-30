@@ -71,12 +71,18 @@ function mailStep(name, extra){
   if (src !== 'qr2') return;
   var h = document.getElementById('mail-h1');
   if (!h) return;
-  h.textContent = 'Assessed 71% higher than in 2021. ';
+  h.textContent = 'Sandwich single family assessments are up 71% since fiscal 2021. ';
   var em = document.createElement('em'); em.textContent = 'What could that mean for your equity?';
   h.appendChild(em);
+  var sub = document.querySelector('.hero-sub');
+  if (sub){
+    var src = document.createElement('p'); src.className = 'mail-source';
+    src.textContent = 'Average single family assessed value, fiscal 2021 and 2026, Massachusetts Department of Revenue. Not an appraisal of your home.';
+    sub.parentNode.insertBefore(src, sub.nextSibling);
+  }
 })();
 
-// Clicks on a "Check rates on the lender's site" button, and which quick answers get opened.
+// Clicks on a "Check rates on the licensed lender's site" button, and which quick answers get opened.
 (function(){
   document.querySelectorAll('a[data-cta]').forEach(function(a){
     a.addEventListener('click', function(){ mailStep('apply_click', { cta_position: a.getAttribute('data-cta') }); });
