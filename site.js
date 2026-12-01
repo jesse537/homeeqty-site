@@ -50,8 +50,9 @@
 
   if(pageChannel){
     // Mailer landing page: the page itself sets the channel. The card's QR code
-    // adds ?src=qr; anyone who typed the address gets "typed".
-    tag = { c: pageChannel, s: src === 'qr' ? (sd ? 'qr_' + sd : 'qr') : (sd || 'typed') };
+    // adds ?src=qr (card 1) or ?src=qr2 (card 2, and so on for later drops);
+    // anyone who typed the address gets "typed".
+    tag = { c: pageChannel, s: /^qr[0-9]*$/.test(src) ? (sd ? src + '_' + sd : src) : (sd || 'typed') };
     save(tag);
   } else if(src){
     // Tagged link from an email, a social post, a go link and so on.

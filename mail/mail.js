@@ -63,7 +63,26 @@ function mailStep(name, extra){
   });
 })();
 
-// Clicks on a "Check your options" button, and which quick answers get opened.
+// Which card sent the visitor: ?src=qr is card 1, ?src=qr2 is card 2 (assessed value hook). Card 2 visitors
+// see the headline from their card. site.js puts the source in subId2 of every lender link.
+(function(){
+  var q = new URLSearchParams(location.search);
+  var src = (q.get('src') || '').toLowerCase();
+  if (src !== 'qr2') return;
+  var h = document.getElementById('mail-h1');
+  if (!h) return;
+  h.textContent = 'Sandwich single family assessments are up 71% since fiscal 2021. ';
+  var em = document.createElement('em'); em.textContent = 'What could that mean for your equity?';
+  h.appendChild(em);
+  var sub = document.querySelector('.hero-sub');
+  if (sub){
+    var src = document.createElement('p'); src.className = 'mail-source';
+    src.textContent = 'Average single family assessed value, fiscal 2021 and 2026, Massachusetts Department of Revenue. Not an appraisal of your home.';
+    sub.parentNode.insertBefore(src, sub.nextSibling);
+  }
+})();
+
+// Clicks on a "Check rates on the licensed lender's site" button, and which quick answers get opened.
 (function(){
   document.querySelectorAll('a[data-cta]').forEach(function(a){
     a.addEventListener('click', function(){ mailStep('apply_click', { cta_position: a.getAttribute('data-cta') }); });
